@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Vachan B S</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <div class="container page-content">
+        <header class="doc-header">
+            <h1 id="name">Vachan B S</h1>
+            <p class="subtitle">Full Stack Web Developer</p>
+            <p>Email: contact@example.com | Phone: +91 00000 00000</p>
+            <button onclick="printPage()" class="action-btn">Print Resume</button>
+        </header>
+
+        <section>
+            <h2>Career Objective</h2>
+            <p>To work in a challenging environment that provides generous opportunities for learning and to contribute towards the growth of the organization using my technical skills.</p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <table class="info-table">
+                <tr>
+                    <th>Degree</th>
+                    <th>Institution</th>
+                    <th>Year</th>
+                    <th>CGPA/%</th>
+                </tr>
+                <tr>
+                    <td>B.E. (Computer Science)</td>
+                    <td>Bangalore Institute of Technology</td>
+                    <td>2023</td>
+                    <td>8.63 CGPA</td>
+                </tr>
+                <tr>
+                    <td>PUC (Science)</td>
+                    <td>Excel PU College</td>
+                    <td>2021-2023</td>
+                    <td>93.5%</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <ul class="skills-list">
+                <li>HTML5, CSS3, JavaScript</li>
+                <li>Java, Python, C++</li>
+                <li>ReactJS, Node.js</li>
+                <li>MySQL, MongoDB</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <ul>
+                <li><strong>Pet Shop Website:</strong> Built a shopping app using majorly focused on MySQL.</li>
+                <li><strong>BYTE : AI - companion:</strong> Built a website where a person can keep the track of daily life with AI assistance.</li>
+            </ul>
+        </section>
+    </div>
+
+    <script>
+        function printPage() { window.print(); }
+        $(document).ready(function(){ $(".page-content").hide().fadeIn(1000); });
+        const root = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) root.setAttribute('data-theme', savedTheme);
+        function toggleTheme() {
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        }
+    </script>
+</body>
+</html>

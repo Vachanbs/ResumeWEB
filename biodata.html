@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-data - Vachan B S</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <div class="container page-content">
+        <header class="doc-header">
+            <h1>Bio-Data</h1>
+            <button onclick="printPage()" class="action-btn">Print Bio-data</button>
+        </header>
+
+        <section>
+            <h2>Personal Details</h2>
+            <table class="details-table">
+                <tr>
+                    <td><strong>Full Name:</strong></td>
+                    <td>Vachan B S</td>
+                </tr>
+                <tr>
+                    <td><strong>Date of Birth:</strong></td>
+                    <td>30th Feb, 2005</td>
+                </tr>
+                <tr>
+                    <td><strong>Gender:</strong></td>
+                    <td>Male</td>
+                </tr>
+                <tr>
+                    <td><strong>Nationality:</strong></td>
+                    <td>Indian</td>
+                </tr>
+                <tr>
+                    <td><strong>Religion:</strong></td>
+                    <td>Hindu</td>
+                </tr>
+                <tr>
+                    <td><strong>Languages Known:</strong></td>
+                    <td>English, Hindi, Kannada</td>
+                </tr>
+                <tr>
+                    <td><strong>Permanent Address:</strong></td>
+                    <td>#123, 4th Cross, Garden City, Bangalore - 560001</td>
+                </tr>
+                <tr>
+                    <td><strong>Hobbies:</strong></td>
+                    <td>Playing Cricket, Reading Books, Coding </td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>Declaration</h2>
+            <p>I hereby declare that the above-mentioned information is correct up to my knowledge and I bear the responsibility for the correctness of the above-mentioned particulars.</p>
+            <br><br>
+            <p><strong>Place:</strong> Bangalore</p>
+            <p><strong>Date:</strong> 01-12-2025</p>
+        </section>
+    </div>
+
+    <script>
+        function printPage() { window.print(); }
+        $(document).ready(function(){ $(".page-content").hide().fadeIn(1000); });
+        const root = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) root.setAttribute('data-theme', savedTheme);
+        function toggleTheme() {
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        }
+    </script>
+</body>
+</html>
